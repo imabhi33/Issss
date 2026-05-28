@@ -1,0 +1,923 @@
+/* ==========================================================================
+   Romantic Glowing Flower Garden CSS Design System
+   ========================================================================== */
+
+/* Typography & Variables Initialization */
+:root {
+    --bg-dark: #04040e;
+    --bg-space: radial-gradient(circle at 50% 50%, #0c0824 0%, #03030d 100%);
+    
+    /* Neon HSL Color System */
+    --neon-pink: hsl(330, 95%, 65%);
+    --neon-pink-glow: hsla(330, 95%, 65%, 0.4);
+    
+    --neon-orange: hsl(15, 95%, 65%);
+    --neon-orange-glow: hsla(15, 95%, 65%, 0.4);
+    
+    --neon-teal: hsl(175, 90%, 55%);
+    --neon-teal-glow: hsla(175, 90%, 55%, 0.3);
+    
+    --neon-gold: hsl(45, 95%, 60%);
+    --neon-gold-glow: hsla(45, 95%, 60%, 0.4);
+    
+    --neon-cyan: hsl(190, 95%, 60%);
+    
+    /* Glassmorphism Styles */
+    --glass-bg: rgba(12, 10, 28, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-border-hover: rgba(255, 100, 200, 0.25);
+    --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6);
+    
+    /* Transitions */
+    --smooth-transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --hover-transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    background: var(--bg-space);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    color: #f0f0ff;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ==========================================================================
+   Background Space Atmosphere (Nebulae & Stars)
+   ========================================================================== */
+
+#sky-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Deep Space Glowing Nebulae */
+.nebula-purple {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(90, 20, 160, 0.18) 0%, rgba(0,0,0,0) 70%);
+    top: -10vw;
+    left: -10vw;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    transition: background 2s ease-in-out;
+    animation: nebula-drift 30s infinite alternate ease-in-out;
+}
+
+.nebula-pink {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 25, 100, 0.15) 0%, rgba(0,0,0,0) 70%);
+    bottom: -10vw;
+    right: -10vw;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    transition: background 2s ease-in-out;
+    animation: nebula-drift-reverse 25s infinite alternate ease-in-out;
+}
+
+@keyframes nebula-drift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(5vw, 5vw) scale(1.15); }
+}
+
+@keyframes nebula-drift-reverse {
+    0% { transform: translate(0, 0) scale(1.15); }
+    100% { transform: translate(-5vw, -3vw) scale(0.9); }
+}
+
+/* ==========================================================================
+   Sleek Glassmorphic Core Framework
+   ========================================================================== */
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    transition: var(--smooth-transition);
+}
+
+.glass-pill {
+    background: rgba(6, 4, 15, 0.85); /* Slightly darker/purer glass */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.2px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 50px;
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+    padding: 10px 22px; /* Slimmer, cleaner padding! */
+    transition: var(--hover-transition);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   Overlay Card (Intro Panel)
+   ========================================================================== */
+
+.welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(3, 2, 10, 0.85);
+    z-index: 999;
+    opacity: 1;
+    transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.welcome-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.welcome-card {
+    padding: 50px 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: scale-up 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.welcome-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 100, 200, 0.08) 0%, rgba(0,0,0,0) 60%);
+    pointer-events: none;
+}
+
+.garden-welcome-graphic {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 24px auto;
+    border-radius: 50%;
+    padding: 10px;
+    background: rgba(10, 8, 28, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: visible;
+}
+
+.welcome-flowers-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Animations for welcome vector flowers */
+.welcome-stem {
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    animation: draw-welcome-stem 2.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes draw-welcome-stem {
+    0% { stroke-dashoffset: 240; }
+    100% { stroke-dashoffset: 0; }
+}
+
+.welcome-rose-group {
+    transform-origin: 90px 220px;
+    animation: sway-welcome-rose 6s infinite alternate ease-in-out;
+}
+
+.welcome-sunflower-group {
+    transform-origin: 150px 220px;
+    animation: sway-welcome-sunflower 7s infinite alternate ease-in-out;
+}
+
+.welcome-rose-blossom {
+    transform-origin: 0px 0px; /* Pivots around center */
+    animation: bloom-welcome 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               sway-welcome-blossom 4s infinite alternate ease-in-out;
+    animation-delay: 0.8s, 2s;
+    opacity: 0;
+}
+
+.welcome-sunflower-blossom {
+    transform-origin: 0px 0px; /* Pivots around center */
+    animation: bloom-welcome 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               rotate-welcome-blossom 30s infinite linear;
+    animation-delay: 1s, 2.2s;
+    opacity: 0;
+}
+
+.welcome-leaf {
+    transform-origin: bottom center;
+    animation: bloom-welcome 1.8s ease-out forwards;
+    animation-delay: 0.6s;
+    opacity: 0;
+}
+
+.sunflower-image-halo {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 168, 0, 0.55);
+    animation: rotate-halo 24s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.garden-welcome-graphic::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 168, 0, 0.4) 0%, rgba(255, 168, 0, 0) 70%);
+    filter: blur(10px);
+    opacity: 0.8;
+    z-index: 0;
+    animation: pulse-halo 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes sway-welcome-rose {
+    0% { transform: rotate(-3deg); }
+    100% { transform: rotate(3deg); }
+}
+
+@keyframes sway-welcome-sunflower {
+    0% { transform: rotate(3deg); }
+    100% { transform: rotate(-3deg); }
+}
+
+@keyframes bloom-welcome {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sway-welcome-blossom {
+    0% { transform: translate(95px, 100px) rotate(-6deg); }
+    100% { transform: translate(95px, 100px) rotate(6deg); }
+}
+
+@keyframes rotate-welcome-blossom {
+    0% { transform: translate(145px, 90px) rotate(0deg); }
+    100% { transform: translate(145px, 90px) rotate(360deg); }
+}
+
+@keyframes rotate-halo {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-halo {
+    0% { opacity: 0.6; transform: scale(0.95); }
+    100% { opacity: 0.9; transform: scale(1.05); }
+}
+
+.romantic-title {
+    font-family: 'Sacramento', cursive;
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3), 0 0 20px var(--neon-pink-glow);
+}
+
+.welcome-subtitle {
+    font-size: 0.95rem;
+    color: rgba(240, 240, 255, 0.7);
+    line-height: 1.6;
+    margin-bottom: 35px;
+    letter-spacing: 0.5px;
+}
+
+.glowing-btn {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-orange));
+    border: none;
+    outline: none;
+    color: #fff;
+    padding: 16px 36px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+    transition: var(--hover-transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+}
+
+.glowing-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(255, 20, 147, 0.7), 0 0 10px rgba(255, 127, 80, 0.4);
+}
+
+.glowing-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Garden Page Layout
+   ========================================================================== */
+
+#garden-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    opacity: 1;
+    transition: opacity 1.5s ease-in;
+}
+
+#garden-container.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* ==========================================================================
+   Glowing SVG Flowers Visual Elements
+   ========================================================================== */
+
+#flowers-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none; /* Allows clicking behind it to plant flowers! */
+}
+
+/* Flower SVG Structure classes */
+.flower-svg {
+    position: absolute;
+    bottom: 0;
+    /* Height is set dynamically in script.js to keep layout aligned! */
+    width: 300px;
+    overflow: visible;
+    transform-origin: bottom center;
+}
+
+/* Organic swaying keys based on custom parameters injected via script.js */
+.flower-sway-1 {
+    animation: sway-soft-1 8s infinite alternate ease-in-out;
+}
+.flower-sway-2 {
+    animation: sway-soft-2 10s infinite alternate ease-in-out;
+}
+.flower-sway-3 {
+    animation: sway-soft-3 9s infinite alternate ease-in-out;
+}
+
+/* Leaf growth and bloom scales */
+.flower-leaf {
+    transform-origin: center bottom;
+    animation: leaf-unfold 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.flower-stem {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* Growth achieved via stroke-dasharray and stroke-dashoffset transitions in script.js */
+    transition: stroke-dashoffset 4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flower-blossom {
+    transform-origin: center center;
+    animation: bloom-scale 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    cursor: pointer;
+    pointer-events: auto; /* Makes only blossoms clickable to trigger visual treats! */
+}
+
+.flower-petal {
+    transition: var(--smooth-transition);
+}
+
+.flower-center {
+    animation: bloom-pulse 3s infinite ease-in-out alternate;
+}
+
+/* Swaying Animation Definitions */
+@keyframes sway-soft-1 {
+    0% { transform: rotate(-2.5deg) skewX(-1deg); }
+    100% { transform: rotate(2.5deg) skewX(1deg); }
+}
+
+@keyframes sway-soft-2 {
+    0% { transform: rotate(-1.5deg) skewX(-0.5deg); }
+    100% { transform: rotate(3deg) skewX(1.5deg); }
+}
+
+@keyframes sway-soft-3 {
+    0% { transform: rotate(-3deg) skewX(-1.5deg); }
+    100% { transform: rotate(1.5deg) skewX(0.5deg); }
+}
+
+/* Bloom Animations */
+@keyframes leaf-unfold {
+    0% { transform: scale(0) rotate(20deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes bloom-scale {
+    0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+    60% { transform: scale(0.2) rotate(-20deg); opacity: 0.5; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes bloom-pulse {
+    0% { filter: drop-shadow(0 0 3px rgba(255,255,255,0.4)) drop-shadow(0 0 8px currentColor); }
+    100% { filter: drop-shadow(0 0 5px rgba(255,255,255,0.6)) drop-shadow(0 0 18px currentColor); }
+}
+
+/* ==========================================================================
+   Floating Glassmorphic Note Pills
+   ========================================================================== */
+
+#notes-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.floating-pill {
+    position: absolute;
+    pointer-events: auto; /* Allow hovering/clicking */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(245, 245, 255, 0.95);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255,255,255,0.1);
+    white-space: nowrap;
+    user-select: none;
+    transform: translate(-50%, -50%);
+}
+
+.floating-pill span {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.floating-pill:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    border-color: var(--glass-border-hover);
+    box-shadow: 0 15px 35px 0 rgba(255, 100, 200, 0.15), 0 0 15px rgba(255, 255, 255, 0.1), inset 0 1px 4px rgba(255,255,255,0.25);
+    background: rgba(25, 20, 50, 0.7);
+    color: #fff;
+}
+
+/* ==========================================================================
+   Floating Badge Animations & Specific Borders
+   ========================================================================== */
+
+.floating-pill[data-note-id="papalicious"] {
+    font-family: 'Sacramento', cursive;
+    font-size: 1.8rem;
+    color: var(--neon-pink);
+    border-color: rgba(255, 20, 147, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(255, 20, 147, 0.1), 0 0 10px rgba(255, 20, 147, 0.05);
+}
+.floating-pill[data-note-id="papalicious"]:hover {
+    border-color: var(--neon-pink);
+    box-shadow: 0 12px 40px 0 rgba(255, 20, 147, 0.3), 0 0 20px var(--neon-pink-glow);
+}
+
+.floating-pill[data-note-id="voice"] {
+    border-color: rgba(255, 165, 0, 0.15);
+}
+.floating-pill[data-note-id="voice"]:hover {
+    border-color: var(--neon-orange);
+    box-shadow: 0 12px 40px 0 rgba(255, 165, 0, 0.25), 0 0 20px var(--neon-orange-glow);
+}
+
+.floating-pill[data-note-id="grow-wishes"] {
+    border-color: rgba(0, 255, 255, 0.15);
+}
+.floating-pill[data-note-id="grow-wishes"]:hover {
+    border-color: var(--neon-teal);
+    box-shadow: 0 12px 40px 0 rgba(0, 255, 255, 0.2), 0 0 20px var(--neon-teal-glow);
+}
+
+.floating-pill[data-note-id="rose-poetry"] {
+    border-color: rgba(255, 62, 126, 0.2);
+}
+.floating-pill[data-note-id="rose-poetry"]:hover {
+    border-color: #FF3E7E;
+    box-shadow: 0 12px 40px 0 rgba(255, 62, 126, 0.35), 0 0 20px hsla(330, 95%, 65%, 0.45);
+}
+
+.floating-pill[data-note-id="sunflower-poetry"] {
+    border-color: rgba(255, 168, 0, 0.2);
+}
+.floating-pill[data-note-id="sunflower-poetry"]:hover {
+    border-color: #FFA800;
+    box-shadow: 0 12px 40px 0 rgba(255, 168, 0, 0.35), 0 0 20px hsla(45, 95%, 60%, 0.45);
+}
+
+
+/* ==========================================================================
+   UI Controller Panel (Heart & Help Info)
+   ========================================================================== */
+
+.ui-panel {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 25px;
+    max-width: 380px;
+    pointer-events: auto;
+}
+
+.circle-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(20, 15, 45, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: var(--hover-transition);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.circle-btn:hover {
+    transform: scale(1.1);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.circle-btn.active {
+    color: var(--neon-pink);
+    border-color: rgba(255, 20, 147, 0.3);
+    background: rgba(255, 20, 147, 0.08);
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.2);
+}
+
+.icon-pulse {
+    animation: pulse-heart 1.5s infinite ease-in-out;
+}
+
+.panel-info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.panel-info p {
+    font-size: 0.8rem;
+    color: rgba(240, 240, 255, 0.6);
+}
+
+/* Heart pulse helper */
+@keyframes pulse-heart {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.12); }
+    45% { transform: scale(0.96); }
+    60% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Letter Reader Glassmorphic Modal
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(4, 3, 10, 0.7);
+    backdrop-filter: blur(8px);
+    opacity: 1;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.letter-container {
+    width: 90%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 40px 35px;
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.hidden .letter-container {
+    transform: scale(0.85);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.4);
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: var(--hover-transition);
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--neon-pink);
+    transform: scale(1.15) rotate(90deg);
+}
+
+.letter-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+.letter-date {
+    font-size: 0.8rem;
+    color: rgba(240, 240, 255, 0.4);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.handwritten-title {
+    font-family: 'Sacramento', cursive;
+    font-size: 3.2rem;
+    color: var(--neon-pink);
+    font-weight: normal;
+    text-shadow: 0 0 12px var(--neon-pink-glow);
+}
+
+.letter-body {
+    line-height: 1.8;
+    font-size: 0.95rem;
+    color: rgba(245, 245, 255, 0.85);
+    margin-bottom: 30px;
+    min-height: 150px;
+}
+
+.letter-body p {
+    margin-bottom: 18px;
+}
+
+.typewriter-text {
+    white-space: pre-wrap;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    letter-spacing: 0.3px;
+}
+
+.typewriter-text::after {
+    content: '|';
+    display: inline-block;
+    color: var(--neon-pink);
+    animation: blink 0.8s infinite;
+    font-weight: bold;
+    margin-left: 2px;
+}
+
+.letter-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 18px;
+    text-align: right;
+}
+
+.handwritten-signature {
+    font-family: 'Sacramento', cursive;
+    font-size: 2.5rem;
+    color: var(--neon-orange);
+    display: inline-block;
+    text-shadow: 0 0 10px var(--neon-orange-glow);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Custom Scrollbar for letter container */
+.letter-container::-webkit-scrollbar {
+    width: 6px;
+}
+.letter-container::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+.letter-container::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+}
+.letter-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================================================
+   Animations & Responsive Adjustments
+   ========================================================================== */
+
+@keyframes scale-up {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .welcome-card {
+        padding: 40px 24px;
+    }
+    
+    .garden-welcome-graphic {
+        width: 140px;
+        height: 140px;
+        margin-bottom: 18px;
+        padding: 6px;
+    }
+    
+    .romantic-title {
+        font-size: 3rem;
+    }
+    
+    #notes-container {
+        position: absolute;
+        width: 100%;
+        height: auto;
+        top: 20px;
+        left: 0 !important;
+        right: 0 !important;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 10px 20px;
+        gap: 12px;
+        z-index: 10;
+        pointer-events: auto;
+        scrollbar-width: none; /* Hide scrollbar for Firefox */
+    }
+    
+    #notes-container::-webkit-scrollbar {
+        display: none; /* Hide scrollbar for Chrome/Safari */
+    }
+    
+    .floating-pill {
+        position: static !important; /* Disable absolute positioning from physics! */
+        transform: none !important;
+        flex: 0 0 auto; /* Prevent shrinking */
+        margin: 0 !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        font-size: 0.75rem;
+        padding: 8px 16px;
+    }
+    
+    .floating-pill[data-note-id="papalicious"] {
+        font-size: 1.3rem;
+        padding: 4px 14px;
+    }
+    
+    .ui-panel {
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        max-width: none;
+        padding: 10px 15px;
+    }
+    
+    .circle-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    
+    .panel-info h3 {
+        font-size: 0.8rem;
+    }
+    
+    .panel-info p {
+        font-size: 0.7rem;
+    }
+    
+    .letter-container {
+        padding: 30px 20px;
+    }
+    
+    .handwritten-title {
+        font-size: 2.5rem;
+    }
+    
+    .letter-body {
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+}
+
+/* ==========================================================================
+   Rising Hearts (Click Spell Burst Elements)
+   ========================================================================== */
+
+.rising-heart {
+    position: absolute;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 2.2rem; /* Larger glowing hearts */
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 25px hsla(330, 95%, 65%, 0.7);
+    animation: rise-and-fade 3s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes rise-and-fade {
+    0% {
+        transform: translate(0, 0) scale(0.3) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(var(--scale)) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+/* Thorns on Rose Stems */
+.rose-thorn {
+    fill: #FF1E56;
+    filter: drop-shadow(0 0 3px rgba(255, 30, 86, 0.6));
+    animation: pulse-thorn 2s infinite ease-in-out alternate;
+}
+
+@keyframes pulse-thorn {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; filter: drop-shadow(0 0 7px rgba(255, 30, 86, 0.9)); }
+}
+
+/* Customized Leaf layout properties */
+.flower-leaf {
+    fill-opacity: 0.95;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 0.5px;
+}
+

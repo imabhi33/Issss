@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Papalicious - With Jaduu & Magic 🌸</title>
+    
+    <!-- Google Fonts for rich romantic aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for romantic/music icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- SVG Filters & Gradients for Magical Neon Glows -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+        <defs>
+            <!-- Strong Glow Filter for Blossoms -->
+            <filter id="magical-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1" />
+                <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur2" />
+                <feMerge>
+                    <feMergeNode in="blur2" />
+                    <feMergeNode in="blur1" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+            
+            <!-- Soft Glow Filter for Stems and Leaves -->
+            <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+                <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+
+            <!-- Premium Rose Velvet Gradients -->
+            <radialGradient id="rose-petal-grad" cx="40%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#FF3E7E" />
+                <stop offset="65%" stop-color="#E50942" />
+                <stop offset="100%" stop-color="#5E0015" />
+            </radialGradient>
+
+            <linearGradient id="rose-stem-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#144C27" />
+                <stop offset="50%" stop-color="#2D7A43" />
+                <stop offset="100%" stop-color="#0E331B" />
+            </linearGradient>
+
+            <!-- Premium Sunflower Radiant Gradients -->
+            <linearGradient id="sunflower-petal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF244" />
+                <stop offset="70%" stop-color="#FFA800" />
+                <stop offset="100%" stop-color="#E05300" />
+            </linearGradient>
+
+            <radialGradient id="sunflower-center-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#221107" />
+                <stop offset="70%" stop-color="#3B1C0B" />
+                <stop offset="90%" stop-color="#552C16" />
+                <stop offset="100%" stop-color="#110702" />
+            </radialGradient>
+
+            <linearGradient id="sunflower-stem-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3B7D26" />
+                <stop offset="50%" stop-color="#5BA840" />
+                <stop offset="100%" stop-color="#285C17" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Starry & Pollen Particles Canvas -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Background Magical Nebulae Gradients -->
+    <div class="nebula-purple"></div>
+    <div class="nebula-pink"></div>
+
+    <!-- Magical Overlay to Enable Web Audio API Autoplay & Set Romantic Intro -->
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="welcome-card glass-panel">
+            <div class="garden-welcome-graphic">
+                <div class="sunflower-image-halo"></div>
+                <svg class="welcome-flowers-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left Flower: Crimson Rose -->
+                    <g class="welcome-rose-group">
+                        <!-- Stem -->
+                        <path class="welcome-stem rose-stem" d="M 90 220 Q 80 150 95 100" stroke="url(#rose-stem-grad)" stroke-width="4" fill="none" filter="url(#soft-glow)" />
+                        <!-- Leaves -->
+                        <path class="welcome-leaf" d="M 85 170 C 65 165 55 180 65 190 C 75 195 82 185 85 170" fill="hsl(145, 70%, 25%)" filter="url(#soft-glow)" />
+                        <path class="welcome-leaf" d="M 90 135 C 110 130 115 145 105 155 C 98 160 92 150 90 135" fill="hsl(145, 70%, 25%)" filter="url(#soft-glow)" />
+                        <!-- Rose Blossom -->
+                        <g class="welcome-blossom welcome-rose-blossom" transform="translate(95, 100)">
+                            <path class="welcome-petal" d="M 0 0 C -18 -32 18 -32 0 0" fill="url(#rose-petal-grad)" filter="url(#magical-glow)" transform="scale(1.2) rotate(0)" />
+                            <path class="welcome-petal" d="M 0 0 C -18 -32 18 -32 0 0" fill="url(#rose-petal-grad)" filter="url(#magical-glow)" transform="scale(1.2) rotate(72)" />
+                            <path class="welcome-petal" d="M 0 0 C -18 -32 18 -32 0 0" fill="url(#rose-petal-grad)" filter="url(#magical-glow)" transform="scale(1.2) rotate(144)" />
+                            <path class="welcome-petal" d="M 0 0 C -18 -32 18 -32 0 0" fill="url(#rose-petal-grad)" filter="url(#magical-glow)" transform="scale(1.2) rotate(216)" />
+                            <path class="welcome-petal" d="M 0 0 C -18 -32 18 -32 0 0" fill="url(#rose-petal-grad)" filter="url(#magical-glow)" transform="scale(1.2) rotate(288)" />
+                            <path class="welcome-petal" d="M 0 0 C -14 -26 14 -26 0 0" fill="url(#rose-petal-grad)" filter="url(#soft-glow)" transform="scale(0.9) rotate(36)" />
+                            <path class="welcome-petal" d="M 0 0 C -14 -26 14 -26 0 0" fill="url(#rose-petal-grad)" filter="url(#soft-glow)" transform="scale(0.9) rotate(108)" />
+                            <path class="welcome-petal" d="M 0 0 C -14 -26 14 -26 0 0" fill="url(#rose-petal-grad)" filter="url(#soft-glow)" transform="scale(0.9) rotate(180)" />
+                            <path class="welcome-petal" d="M 0 0 C -14 -26 14 -26 0 0" fill="url(#rose-petal-grad)" filter="url(#soft-glow)" transform="scale(0.9) rotate(252)" />
+                            <path class="welcome-petal" d="M 0 0 C -14 -26 14 -26 0 0" fill="url(#rose-petal-grad)" filter="url(#soft-glow)" transform="scale(0.9) rotate(324)" />
+                            <circle cx="0" cy="0" r="6" fill="#FF1E56" />
+                        </g>
+                    </g>
+                    
+                    <!-- Right Flower: Golden Sunflower -->
+                    <g class="welcome-sunflower-group">
+                        <!-- Stem -->
+                        <path class="welcome-stem sunflower-stem" d="M 150 220 Q 160 140 145 90" stroke="url(#sunflower-stem-grad)" stroke-width="4.5" fill="none" filter="url(#soft-glow)" />
+                        <!-- Leaves -->
+                        <path class="welcome-leaf" d="M 148 165 C 130 155 125 170 135 180 C 145 188 147 175 148 165" fill="hsl(110, 65%, 35%)" filter="url(#soft-glow)" />
+                        <path class="welcome-leaf" d="M 152 125 C 172 120 178 135 168 145 C 160 150 154 140 152 125" fill="hsl(110, 65%, 35%)" filter="url(#soft-glow)" />
+                        <!-- Sunflower Blossom -->
+                        <g class="welcome-blossom welcome-sunflower-blossom" transform="translate(145, 90)">
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(0)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(30)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(60)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(90)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(120)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(150)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(180)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(210)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(240)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(270)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(300)" />
+                            <path class="welcome-petal" d="M 0 0 Q -5 -18 0 -36 Q 5 -18 0 0" fill="url(#sunflower-petal-grad)" filter="url(#magical-glow)" transform="rotate(330)" />
+                            <circle cx="0" cy="0" r="14" fill="url(#sunflower-center-grad)" stroke="#FFA800" stroke-width="1" />
+                            <circle cx="0" cy="0" r="9" fill="none" stroke="#FFF244" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.8" />
+                        </g>
+                    </g>
+                </svg>
+            </div>
+            <h1 class="romantic-title">For Papalicious</h1>
+            <p class="welcome-subtitle">A secret magical garden grown just for you, with infinite magic.</p>
+            <button id="enter-btn" class="glowing-btn">
+                Enter the Magic <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Garden Layout -->
+    <main id="garden-container" class="hidden">
+        <!-- Floating Interactive Notes/Pills Container -->
+        <div id="notes-container">
+            <!-- Custom interactive text pills that float dynamically -->
+            <div class="floating-pill glass-pill" data-note-id="voice" style="top: 15%; left: 10%;">
+                <span>ur voice is like jaduu... 🪄</span>
+            </div>
+            <div class="floating-pill glass-pill" data-note-id="grow-wishes" style="top: 25%; right: 12%;">
+                <span>uh definately will grow in ur life 🌱</span>
+            </div>
+            <div class="floating-pill glass-pill" data-note-id="love-always" style="top: 50%; left: 8%;">
+                <span>made with infinite magic ✨</span>
+            </div>
+            <div class="floating-pill glass-pill" data-note-id="grow-more" style="top: 60%; right: 8%;">
+                <span>grow more and more ✨</span>
+            </div>
+            <div class="floating-pill glass-pill" data-note-id="papalicious" style="top: 12%; left: 45%;">
+                <span>Papalicious 💖</span>
+            </div>
+            <div class="floating-pill glass-pill" data-note-id="rose-poetry" style="top: 35%; left: 30%;">
+                <span>The Secret Rose 🌹</span>
+            </div>
+            <div class="floating-pill glass-pill" data-note-id="sunflower-poetry" style="top: 45%; right: 25%;">
+                <span>The Golden Sunflower 🌻</span>
+            </div>
+        </div>
+
+        <!-- Dynamic SVG Flower Garden Container -->
+        <div id="flowers-wrapper">
+            <!-- Flower SVGs will be injected here dynamically by script.js -->
+        </div>
+
+        <!-- Ambient Controller Panel -->
+        <div class="ui-panel glass-panel">
+            <button id="audio-toggle" class="circle-btn active" title="Toggle Ambient Magic">
+                <i class="fa-solid fa-heart icon-pulse"></i>
+            </button>
+            <div class="panel-info">
+                <h3>The Magical Garden</h3>
+                <p>Tap anywhere to plant a glowing flower</p>
+            </div>
+        </div>
+
+        <!-- Interactive Letter Reader Modal -->
+        <div id="letter-modal" class="modal-overlay hidden">
+            <div class="letter-container glass-panel">
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+                <div class="letter-content">
+                    <div class="letter-header">
+                        <span class="letter-date">26th May 2026</span>
+                        <h2 class="handwritten-title">Lovely Papalicious,</h2>
+                    </div>
+                    <div class="letter-body">
+                        <!-- Typewriter animated content goes here -->
+                        <div id="typewriter-text" class="typewriter-text"></div>
+                    </div>
+                    <div class="letter-footer">
+                        <p class="handwritten-signature">With sweet magic & warmth, &infin;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Project Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
